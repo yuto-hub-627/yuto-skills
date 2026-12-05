@@ -13,35 +13,38 @@
 
 | セット | プラグイン | 毎回の会話で読まれる分（実測） | 使う所 |
 |---|---|---|---|
-| **LP・Web サイト** | lp-type・lp-og-image・lp-google-fonts・lp-canvas-design＋frontend-design・impeccable・gsap-skills（外のマーケットプレイス） | 約530＋外の3つ | works・shop-sites など LP を作るリポジトリ |
+| **LP・Web サイト** | lp-type・lp-og-image・lp-google-fonts・lp-canvas-design＋frontend-design・impeccable・gsap-skills（外のマーケットプレイス） | 約2,100（うち gsap-skills 約1,140・impeccable 約360・frontend-design 約80） | works・shop-sites など LP を作るリポジトリ |
 | **動画** | video-remotion・video-ffmpeg | 約720 | 動画を作るリポジトリ |
 | **Blender・3D** | blender-skills・blender-threejs | 約7,800（重い） | Blender の作業フォルダ（Dell の `claude-local\blender`）・3D のリポジトリ |
 | **ロゴ・ブランド** | brand-logo・brand-building | 約3,200 | ブランドを作るとき |
 
-## 読み込み方（作業するリポジトリの `.claude/settings.json`）
+## 読み込み方（作業するリポジトリに hook を1つ置く）
 
-使うセットの分だけ `enabledPlugins` に並べる。例：LP・Web サイトのセット
+リポジトリの `.claude/settings.json` にプラグインを書くだけでは、**クラウドの会話では入らない**（公式の説明。2026-12-05 確認）。
+そこで、会話が始まるたびに動く SessionStart hook で、セットのプラグインをそのリポジトリに入れる。セットの中身はこのリポジトリの `sets/<セット名>.txt` だけで管理する。
+
+作業するリポジトリの `.claude/settings.json`（例：LP のセット。複数なら `use-set.sh lp video` のように並べる）：
 
 ```json
 {
-  "extraKnownMarketplaces": {
-    "yuto-skills": { "source": { "source": "github", "repo": "yuto-hub-627/yuto-skills" } },
-    "impeccable": { "source": { "source": "github", "repo": "pbakaus/impeccable" } },
-    "gsap-skills": { "source": { "source": "github", "repo": "greensock/gsap-skills" } }
-  },
-  "enabledPlugins": {
-    "lp-type@yuto-skills": true,
-    "lp-og-image@yuto-skills": true,
-    "lp-google-fonts@yuto-skills": true,
-    "lp-canvas-design@yuto-skills": true,
-    "frontend-design@claude-plugins-official": true,
-    "impeccable@impeccable": true,
-    "gsap-skills@gsap-skills": true
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude plugin marketplace add yuto-hub-627/yuto-skills >/dev/null 2>&1; claude plugin marketplace update yuto-skills >/dev/null 2>&1; bash ~/.claude/plugins/marketplaces/yuto-skills/bin/use-set.sh lp",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
   }
 }
 ```
 
-ほかのセットは、`extraKnownMarketplaces` に `yuto-skills` だけを書き、`enabledPlugins` にそのセットのプラグイン名（`名前@yuto-skills`）を並べる。
+- 入れたスキルは、その会話の中からすぐ使える（2026-12-05 試して確認）
+- 入ったかは `claude plugin list` で見る
 
 ## プラグインの一覧
 
@@ -70,4 +73,5 @@
 
 ## 変更履歴
 
+- 2026-12-05 セットの中身を sets/ に移し、SessionStart hook から use-set.sh で入れる形にした
 - 2026-12-05 作成（LP・動画・Blender・ブランドの4セット、10プラグイン）

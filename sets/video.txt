@@ -1,0 +1,3 @@
+# 動画
+video-remotion@yuto-skills yuto-hub-627/yuto-skills
+video-ffmpeg@yuto-skills yuto-hub-627/yuto-skills

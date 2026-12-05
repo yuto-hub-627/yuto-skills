@@ -1,0 +1,8 @@
+# LP・Web サイト
+lp-type@yuto-skills yuto-hub-627/yuto-skills
+lp-og-image@yuto-skills yuto-hub-627/yuto-skills
+lp-google-fonts@yuto-skills yuto-hub-627/yuto-skills
+lp-canvas-design@yuto-skills yuto-hub-627/yuto-skills
+frontend-design@claude-plugins-official anthropics/claude-plugins-official
+impeccable@impeccable pbakaus/impeccable
+gsap-skills@gsap-skills greensock/gsap-skills

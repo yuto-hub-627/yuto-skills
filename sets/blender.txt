@@ -1,0 +1,3 @@
+# Blender・3D（重い：毎回 約7,800）
+blender-skills@yuto-skills yuto-hub-627/yuto-skills
+blender-threejs@yuto-skills yuto-hub-627/yuto-skills
