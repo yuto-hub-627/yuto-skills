@@ -1,0 +1,7 @@
+{
+  "name": "type",
+  "description": "タイポグラフィの判断（書体選び・組み合わせ・文字の大きさ・行間・読み込み・点検）。jpoindexter/typography-skills を案内役1つにまとめ直したもの",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/jpoindexter/typography-skills"
+}

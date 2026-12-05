@@ -1,0 +1,99 @@
+{
+  "name": "yuto-skills",
+  "owner": {
+    "name": "yuto-hub-627"
+  },
+  "metadata": {
+    "description": "本人用のスキル置き場。外のスキルは確かめた版（sha）に固定して指すだけ"
+  },
+  "plugins": [
+    {
+      "name": "lp-type",
+      "source": "./plugins/type",
+      "description": "【LP】タイポグラフィの判断（案内役1つ＋資料20）"
+    },
+    {
+      "name": "lp-og-image",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/stevysmith/og-image-skill.git",
+        "path": "plugins/og-image",
+        "sha": "7314a1e754cd6754674d54c310b5b171bd4d816d"
+      },
+      "description": "【LP】サイトに合わせた OGP 画像（1200×630）を作り、メタタグまで入れる"
+    },
+    {
+      "name": "lp-google-fonts",
+      "source": {
+        "source": "github",
+        "repo": "sliday/google-fonts-skill",
+        "sha": "f86afc07d1cf28a36ab4f2807cee91c9c651b4da"
+      },
+      "description": "【LP】Google Fonts から雰囲気に合う書体・組み合わせを選び、CSS を作る"
+    },
+    {
+      "name": "lp-canvas-design",
+      "source": "./plugins/canvas-design",
+      "description": "【LP・SNS】ポスター・SNS 画像などの静止画を作る（Anthropic 公式）"
+    },
+    {
+      "name": "video-remotion",
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/skills",
+        "sha": "10b5cd071dbddba63e0cf14f651a0dea529eae53"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "description": "【動画】Remotion（React で動画を作る）の公式スキル14個"
+    },
+    {
+      "name": "video-ffmpeg",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/kajisho5/ffmpeg-skill.git",
+        "path": "ffmpeg-skill",
+        "sha": "6cbd5a9d6586475cca1eb8adfe146e8e14da6ec5"
+      },
+      "description": "【動画】手元の FFmpeg でカット・字幕・無音削除・縦動画など"
+    },
+    {
+      "name": "blender-skills",
+      "source": {
+        "source": "github",
+        "repo": "arjun988/blender-skills",
+        "sha": "904f095d8f36a6e72adaebb08d07f884a074743d"
+      },
+      "description": "【Blender】Claude から Blender を動かすスキル95個（毎回 約1.2万トークン。Blender の作業のときだけ）"
+    },
+    {
+      "name": "blender-threejs",
+      "source": {
+        "source": "github",
+        "repo": "CloudAI-X/threejs-skills",
+        "sha": "0e181866f095b5f06d005133876e926515390d95"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "description": "【3D】Three.js・React Three Fiber のスキル13個"
+    },
+    {
+      "name": "brand-logo",
+      "source": {
+        "source": "github",
+        "repo": "kaankiziltug/logo-design-skill",
+        "sha": "e9eaddc07895575253d6663320354a708f53e955"
+      },
+      "description": "【ブランド】SVG のロゴ作りからブランドガイドまで"
+    },
+    {
+      "name": "brand-building",
+      "source": "./plugins/brand-building",
+      "description": "【ブランド】ブランド戦略・アイデンティティ・言葉づかい（29個のうちブランドの16個だけ。広告・メールなどは外した）"
+    }
+  ]
+}
